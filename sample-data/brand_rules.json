@@ -1,0 +1,23 @@
+{
+  "_note": "Fictional brand guidelines for Northwind Flow (demo).",
+  "rules": [
+    {"code": "no_guarantees", "kind": "banned_phrase", "field": "any", "pattern": "guaranteed", "severity": "blocking", "message": "Do not promise guaranteed outcomes"},
+    {"code": "no_guarantee", "kind": "banned_phrase", "field": "any", "pattern": "guarantee", "severity": "blocking", "message": "Do not promise guaranteed outcomes"},
+    {"code": "no_risk_free", "kind": "banned_phrase", "field": "any", "pattern": "risk-free", "severity": "blocking", "message": "\"Risk-free\" is not allowed"},
+    {"code": "no_best_in_world", "kind": "banned_phrase", "field": "any", "pattern": "best in the world", "severity": "blocking", "message": "Unprovable superlative"},
+    {"code": "no_click_here", "kind": "banned_phrase", "field": "any", "pattern": "click here", "severity": "warning", "message": "Use a descriptive call to action instead of \"click here\""},
+    {"code": "no_act_now", "kind": "banned_phrase", "field": "any", "pattern": "act now", "severity": "warning", "message": "Avoid pressure language"},
+    {"code": "cta_required", "kind": "required_field", "field": "cta", "pattern": "cta", "severity": "blocking", "message": "Every asset needs a call to action"},
+    {"code": "numeric_claim_disclaimer", "kind": "claim_needs_disclaimer", "field": "any", "pattern": "\\d+\\s?%|#1|\\bnumber one\\b|\\d+x faster", "severity": "blocking", "message": "Numeric or ranking claims need a source or disclaimer (* / based on / results vary)"},
+    {"code": "email_subject_length", "kind": "max_length", "field": "headline", "channel": "email", "pattern": "60", "severity": "blocking", "message": "Email subject line too long"},
+    {"code": "linkedin_headline_length", "kind": "max_length", "field": "headline", "channel": "linkedin", "pattern": "70", "severity": "blocking", "message": "LinkedIn headline too long"},
+    {"code": "linkedin_body_length", "kind": "max_length", "field": "body", "channel": "linkedin", "pattern": "600", "severity": "warning", "message": "LinkedIn intro text is likely to be truncated"},
+    {"code": "search_headline_length", "kind": "max_length", "field": "headline", "channel": "search_ad", "pattern": "30", "severity": "blocking", "message": "Search ad headline too long"},
+    {"code": "search_description_length", "kind": "max_length", "field": "body", "channel": "search_ad", "pattern": "90", "severity": "blocking", "message": "Search ad description too long"},
+    {"code": "social_length", "kind": "max_length", "field": "body", "channel": "social", "pattern": "280", "severity": "blocking", "message": "Social post too long"},
+    {"code": "no_shouting", "kind": "caps", "field": "any", "pattern": "B2B,CRM,ERP,API,SaaS,ROI,KPI,CSV,FAQ", "severity": "warning", "message": "Avoid all-caps words"},
+    {"code": "one_exclamation", "kind": "exclamations", "field": "any", "pattern": "1", "severity": "warning", "message": "At most one exclamation mark"},
+    {"code": "tracked_allowed_link", "kind": "link_domain", "field": "link", "pattern": "", "severity": "blocking", "message": "Links must be https, on an allowed domain and fully UTM-tagged"},
+    {"code": "no_personal_attributes", "kind": "sensitive_language", "field": "any", "pattern": "\\b(as a (woman|man|mother|father|christian|muslim|jew)|your (age|religion|health|diagnosis|ethnicity)|people like you who are)\\b", "severity": "blocking", "message": "Copy must not reference or imply personal characteristics of the reader"}
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "_note": "Synthetic. True rates used by backend/scripts/generate_sample_data.py.",
+  "seed": 20261127,
+  "slots": {
+    "flow-analytics-q4-launch/email/Mid-size manufacturing & logistics/A": {
+      "ctr": 0.03,
+      "cvr": 0.08,
+      "impressions_per_day": 700,
+      "utm_content": "flow-analytics-q4-launch-email-mid-size-manufacturing-logisti-a"
+    },
+    "flow-analytics-q4-launch/email/Mid-size manufacturing & logistics/B": {
+      "ctr": 0.039,
+      "cvr": 0.08,
+      "impressions_per_day": 300,
+      "utm_content": "flow-analytics-q4-launch-email-mid-size-manufacturing-logisti-b"
+    },
+    "flow-analytics-q4-launch/linkedin/Mid-size manufacturing & logistics/A": {
+      "ctr": 0.0055,
+      "cvr": 0.05,
+      "impressions_per_day": 1400,
+      "utm_content": "flow-analytics-q4-launch-linkedin-mid-size-manufacturing-logisti-a"
+    },
+    "flow-analytics-q4-launch/linkedin/Mid-size manufacturing & logistics/B": {
+      "ctr": 0.006,
+      "cvr": 0.05,
+      "impressions_per_day": 1300,
+      "utm_content": "flow-analytics-q4-launch-linkedin-mid-size-manufacturing-logisti-b"
+    },
+    "flow-analytics-q4-launch/search_ad/all/A": {
+      "ctr": 0.045,
+      "cvr": 0.06,
+      "impressions_per_day": 220,
+      "utm_content": "flow-analytics-q4-launch-search_ad-all-a"
+    },
+    "flow-analytics-q4-launch/search_ad/all/B": {
+      "ctr": 0.05,
+      "cvr": 0.09,
+      "impressions_per_day": 90,
+      "utm_content": "flow-analytics-q4-launch-search_ad-all-b"
+    },
+    "winter-renewal-reminders/email/Customers inactive 30+ days/A": {
+      "ctr": 0.025,
+      "cvr": 0.05,
+      "impressions_per_day": 600,
+      "utm_content": "winter-renewal-reminders-email-customers-inactive-30-days-a"
+    },
+    "winter-renewal-reminders/email/Customers inactive 30+ days/B": {
+      "ctr": 0.025,
+      "cvr": 0.05,
+      "impressions_per_day": 600,
+      "utm_content": "winter-renewal-reminders-email-customers-inactive-30-days-b"
+    },
+    "winter-renewal-reminders/social/all/A": {
+      "ctr": 0.012,
+      "cvr": 0.04,
+      "impressions_per_day": 900,
+      "utm_content": "winter-renewal-reminders-social-all-a"
+    },
+    "winter-renewal-reminders/social/all/B": {
+      "ctr": 0.016,
+      "cvr": 0.04,
+      "impressions_per_day": 900,
+      "utm_content": "winter-renewal-reminders-social-all-b"
+    }
+  },
+  "experiments": {
+    "Q4 email: benefit vs proof subject": {
+      "true_b_minus_a": 0.009,
+      "designed_as": "real lift, unequal 70/30 split"
+    },
+    "Q4 LinkedIn: copy angle": {
+      "true_b_minus_a": 0.0005,
+      "designed_as": "tiny true difference (0.05 points)"
+    },
+    "Q4 search: conversion by ad": {
+      "true_b_minus_a": 0.03,
+      "designed_as": "real lift but under-powered (few clicks on B)"
+    },
+    "Renewal email: benefit vs proof": {
+      "true_b_minus_a": 0.0,
+      "designed_as": "no true difference"
+    },
+    "Renewal social: post angle": {
+      "true_b_minus_a": 0.004,
+      "designed_as": "real lift, ~25% of days missing clicks"
+    }
+  }
+}

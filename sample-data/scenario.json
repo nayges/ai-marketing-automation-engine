@@ -1,0 +1,637 @@
+{
+  "_note": "Fictional scenario for the demo. Names, companies and history are invented.",
+  "segments": [
+    {
+      "name": "Mid-size manufacturing & logistics",
+      "rules": [
+        {
+          "attribute": "industry",
+          "op": "in",
+          "value": [
+            "manufacturing",
+            "logistics"
+          ]
+        },
+        {
+          "attribute": "company_size",
+          "op": "in",
+          "value": [
+            "51-200",
+            "201-1000"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Active trials",
+      "rules": [
+        {
+          "attribute": "lifecycle_stage",
+          "op": "eq",
+          "value": "trial"
+        },
+        {
+          "attribute": "last_activity_days",
+          "op": "lte",
+          "value": 14
+        }
+      ]
+    },
+    {
+      "name": "Customers inactive 30+ days",
+      "rules": [
+        {
+          "attribute": "lifecycle_stage",
+          "op": "eq",
+          "value": "customer"
+        },
+        {
+          "attribute": "last_activity_days",
+          "op": "gte",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "name": "Large professional services & manufacturing",
+      "rules": [
+        {
+          "attribute": "industry",
+          "op": "in",
+          "value": [
+            "professional_services",
+            "manufacturing"
+          ]
+        },
+        {
+          "attribute": "company_size",
+          "op": "in",
+          "value": [
+            "201-1000",
+            "1000+"
+          ]
+        }
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "Flow Analytics Q4 launch",
+      "objective": "leads",
+      "product": "Flow Analytics",
+      "key_message": "See every order, shipment and invoice in one live dashboard",
+      "proof_point": "Set up in an afternoon with 40 ready-made connectors",
+      "offer": "30-day guided trial",
+      "cta": "Start your trial",
+      "channels": [
+        "email",
+        "linkedin",
+        "search_ad"
+      ],
+      "start_date": "2026-10-01",
+      "end_date": "2026-11-30",
+      "budget": "18000.00",
+      "currency": "CAD",
+      "landing_url": "https://www.northwind-flow.example/flow-analytics?ref=q4",
+      "status": "active",
+      "created_by": "Sam Marketer"
+    },
+    {
+      "name": "Winter renewal reminders",
+      "objective": "retention",
+      "product": "Flow Analytics Pro",
+      "key_message": "Your year-end reports are ready to automate",
+      "proof_point": "Scheduled reports now export straight to your accounting tool",
+      "offer": null,
+      "cta": "Review your reports",
+      "channels": [
+        "email",
+        "social"
+      ],
+      "start_date": "2026-11-01",
+      "end_date": "2026-12-31",
+      "budget": "6000.00",
+      "currency": "CAD",
+      "landing_url": "https://www.northwind-flow.example/flow-analytics/renewal",
+      "status": "active",
+      "created_by": "Alex Writer"
+    },
+    {
+      "name": "Month-end close webinar",
+      "objective": "awareness",
+      "product": "Flow Analytics for Finance",
+      "key_message": "Guaranteed 40% faster month-end close for your finance team",
+      "proof_point": "A live walkthrough with two finance leads",
+      "offer": "Free 45-minute webinar on 10 December",
+      "cta": "Save your seat",
+      "channels": [
+        "linkedin",
+        "email"
+      ],
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-20",
+      "budget": "4500.00",
+      "currency": "CAD",
+      "landing_url": "https://www.northwind-flow.example/webinars/month-end",
+      "status": "active",
+      "created_by": "Sam Marketer"
+    },
+    {
+      "name": "Spring pricing preview",
+      "objective": "sales",
+      "product": "Flow Analytics",
+      "key_message": "New team plans with predictable pricing",
+      "proof_point": null,
+      "offer": null,
+      "cta": "See the plans",
+      "channels": [
+        "email"
+      ],
+      "start_date": "2027-03-01",
+      "end_date": "2027-03-31",
+      "budget": "3000.00",
+      "currency": "CAD",
+      "landing_url": "https://www.northwind-flow.example/flow-analytics/pricing",
+      "status": "draft",
+      "created_by": "Alex Writer"
+    }
+  ],
+  "assets": [
+    {
+      "c": 0,
+      "channel": "email",
+      "segment": "Mid-size manufacturing & logistics",
+      "variant": "A",
+      "by": "Sam Marketer",
+      "at": "2026-10-02T13:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-02T15:10:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-03T10:05:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 0,
+      "channel": "email",
+      "segment": "Mid-size manufacturing & logistics",
+      "variant": "B",
+      "by": "Sam Marketer",
+      "at": "2026-10-02T13:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-02T15:12:00Z"
+        ],
+        [
+          "changes_requested",
+          "Priya Approver",
+          "2026-10-03T10:20:00Z",
+          "Subject line should name the proof point plainly"
+        ],
+        [
+          "edit",
+          "Sam Marketer",
+          "2026-10-03T14:00:00Z",
+          {
+            "headline": "Set up in an afternoon: 40 ready-made connectors"
+          }
+        ],
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-03T14:05:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-05T09:30:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 0,
+      "channel": "linkedin",
+      "segment": "Mid-size manufacturing & logistics",
+      "variant": "A",
+      "by": "Sam Marketer",
+      "at": "2026-10-03T09:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-03T09:40:00Z"
+        ],
+        [
+          "approved",
+          "Marco Reviewer",
+          "2026-10-04T16:00:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 0,
+      "channel": "linkedin",
+      "segment": "Mid-size manufacturing & logistics",
+      "variant": "B",
+      "by": "Sam Marketer",
+      "at": "2026-10-03T09:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-03T09:42:00Z"
+        ],
+        [
+          "approved",
+          "Marco Reviewer",
+          "2026-10-04T16:02:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 0,
+      "channel": "search_ad",
+      "segment": null,
+      "variant": "A",
+      "by": "Sam Marketer",
+      "at": "2026-10-04T11:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-04T11:15:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-06T08:45:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 0,
+      "channel": "search_ad",
+      "segment": null,
+      "variant": "B",
+      "by": "Sam Marketer",
+      "at": "2026-10-04T11:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-10-04T11:16:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-06T08:47:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 1,
+      "channel": "email",
+      "segment": "Customers inactive 30+ days",
+      "variant": "A",
+      "by": "Alex Writer",
+      "at": "2026-10-27T10:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Alex Writer",
+          "2026-10-27T10:30:00Z"
+        ],
+        [
+          "approved",
+          "Marco Reviewer",
+          "2026-10-28T12:00:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 1,
+      "channel": "email",
+      "segment": "Customers inactive 30+ days",
+      "variant": "B",
+      "by": "Alex Writer",
+      "at": "2026-10-27T10:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Alex Writer",
+          "2026-10-27T10:31:00Z"
+        ],
+        [
+          "approved",
+          "Marco Reviewer",
+          "2026-10-28T12:03:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 1,
+      "channel": "social",
+      "segment": null,
+      "variant": "A",
+      "by": "Alex Writer",
+      "at": "2026-10-28T09:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Alex Writer",
+          "2026-10-28T09:20:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-29T11:00:00Z",
+          null
+        ],
+        [
+          "edit",
+          "Alex Writer",
+          "2026-11-20T16:00:00Z",
+          {
+            "body": "Year-end reports, automated: scheduled exports now go straight to your accounting tool. Review your reports."
+          }
+        ],
+        [
+          "submit",
+          "Alex Writer",
+          "2026-11-20T16:05:00Z"
+        ]
+      ]
+    },
+    {
+      "c": 1,
+      "channel": "social",
+      "segment": null,
+      "variant": "B",
+      "by": "Alex Writer",
+      "at": "2026-10-28T09:00:00Z",
+      "history": [
+        [
+          "submit",
+          "Alex Writer",
+          "2026-10-28T09:21:00Z"
+        ],
+        [
+          "approved",
+          "Priya Approver",
+          "2026-10-29T11:02:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 2,
+      "channel": "linkedin",
+      "segment": "Large professional services & manufacturing",
+      "variant": "A",
+      "by": "Sam Marketer",
+      "at": "2026-11-23T10:00:00Z",
+      "history": [
+        [
+          "edit",
+          "Sam Marketer",
+          "2026-11-24T09:00:00Z",
+          {
+            "headline": "Flow Analytics for Finance: a faster month-end close",
+            "body": "For professional services and manufacturing teams:\n\nCut the manual steps out of your month-end close.\n\nA live walkthrough with two finance leads.\n\nFree 45-minute webinar on 10 December.\n\nSave your seat."
+          }
+        ],
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-11-24T09:05:00Z"
+        ]
+      ]
+    },
+    {
+      "c": 2,
+      "channel": "linkedin",
+      "segment": "Large professional services & manufacturing",
+      "variant": "B",
+      "by": "Sam Marketer",
+      "at": "2026-11-23T10:00:00Z",
+      "history": [
+        [
+          "edit",
+          "Sam Marketer",
+          "2026-11-23T10:20:00Z",
+          {
+            "body": "For professional services and manufacturing teams:\n\nA live walkthrough with two finance leads.\n\nSee how Flow Analytics for Finance removes manual steps from the month-end close.\n\nFree 45-minute webinar on 10 December.\n\nSave your seat."
+          }
+        ],
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-11-23T10:30:00Z"
+        ],
+        [
+          "approved",
+          "Marco Reviewer",
+          "2026-11-24T15:00:00Z",
+          null
+        ]
+      ]
+    },
+    {
+      "c": 2,
+      "channel": "email",
+      "segment": null,
+      "variant": "A",
+      "by": "Sam Marketer",
+      "at": "2026-11-23T11:00:00Z",
+      "history": []
+    },
+    {
+      "c": 2,
+      "channel": "email",
+      "segment": null,
+      "variant": "B",
+      "by": "Sam Marketer",
+      "at": "2026-11-23T11:00:00Z",
+      "history": [
+        [
+          "edit",
+          "Sam Marketer",
+          "2026-11-23T11:10:00Z",
+          {
+            "body": "Hello teams like yours,\n\nA live walkthrough with two finance leads.\n\nSee how Flow Analytics for Finance removes manual steps from the month-end close.\n\nFree 45-minute webinar on 10 December.\n\nSave your seat \u2192"
+          }
+        ],
+        [
+          "submit",
+          "Sam Marketer",
+          "2026-11-23T11:20:00Z"
+        ],
+        [
+          "changes_requested",
+          "Priya Approver",
+          "2026-11-25T09:00:00Z",
+          "Please add the webinar date to the subject line"
+        ]
+      ]
+    }
+  ],
+  "schedules": [
+    [
+      0,
+      "2026-10-08T14:00:00Z",
+      "2026-10-05T12:00:00Z",
+      true
+    ],
+    [
+      1,
+      "2026-10-08T14:00:00Z",
+      "2026-10-05T12:00:00Z",
+      true
+    ],
+    [
+      2,
+      "2026-10-08T15:00:00Z",
+      "2026-10-05T12:05:00Z",
+      true
+    ],
+    [
+      3,
+      "2026-10-08T15:00:00Z",
+      "2026-10-05T12:05:00Z",
+      true
+    ],
+    [
+      6,
+      "2026-11-03T14:00:00Z",
+      "2026-10-29T12:00:00Z",
+      true
+    ],
+    [
+      7,
+      "2026-11-03T14:00:00Z",
+      "2026-10-29T12:00:00Z",
+      true
+    ],
+    [
+      9,
+      "2026-11-03T16:00:00Z",
+      "2026-10-29T12:10:00Z",
+      true
+    ],
+    [
+      6,
+      "2026-11-28T14:00:00Z",
+      "2026-11-18T10:00:00Z",
+      false
+    ],
+    [
+      8,
+      "2026-11-28T16:00:00Z",
+      "2026-11-18T10:05:00Z",
+      false
+    ],
+    [
+      9,
+      "2026-12-05T16:00:00Z",
+      "2026-11-18T10:06:00Z",
+      false
+    ],
+    [
+      11,
+      "2026-12-02T15:00:00Z",
+      "2026-11-24T15:30:00Z",
+      false
+    ],
+    [
+      10,
+      "2026-12-01T15:00:00Z",
+      "2026-11-24T15:31:00Z",
+      false
+    ],
+    [
+      13,
+      "2026-12-03T14:00:00Z",
+      "2026-11-24T15:32:00Z",
+      false
+    ],
+    [
+      12,
+      "2026-12-04T14:00:00Z",
+      "2026-11-24T15:33:00Z",
+      false
+    ]
+  ],
+  "experiments": [
+    {
+      "name": "Q4 email: benefit vs proof subject",
+      "c": 0,
+      "a": 0,
+      "b": 1,
+      "metric": "ctr",
+      "min_sample": 1000,
+      "hypothesis": "Leading with the proof point (setup time) earns more clicks than leading with the benefit",
+      "designed_as": "real lift, unequal 70/30 split"
+    },
+    {
+      "name": "Q4 LinkedIn: copy angle",
+      "c": 0,
+      "a": 2,
+      "b": 3,
+      "metric": "ctr",
+      "min_sample": 1000,
+      "hypothesis": "The proof angle lifts LinkedIn click-through",
+      "designed_as": "tiny true difference (0.05 points)"
+    },
+    {
+      "name": "Q4 search: conversion by ad",
+      "c": 0,
+      "a": 4,
+      "b": 5,
+      "metric": "conversion_rate",
+      "min_sample": 400,
+      "hypothesis": "The offer-led search ad converts better after the click",
+      "designed_as": "real lift but under-powered (few clicks on B)"
+    },
+    {
+      "name": "Renewal email: benefit vs proof",
+      "c": 1,
+      "a": 6,
+      "b": 7,
+      "metric": "ctr",
+      "min_sample": 1000,
+      "hypothesis": "Mentioning the accounting export lifts renewal clicks",
+      "designed_as": "no true difference"
+    },
+    {
+      "name": "Renewal social: post angle",
+      "c": 1,
+      "a": 8,
+      "b": 9,
+      "metric": "ctr",
+      "min_sample": 1000,
+      "hypothesis": "The proof-led post earns more clicks",
+      "designed_as": "real lift, ~25% of days missing clicks"
+    }
+  ],
+  "metric_files": [
+    "01-q4-launch-daily.csv",
+    "02-renewal-ads-export.csv",
+    "03-invalid-rows-example.csv"
+  ]
+}
