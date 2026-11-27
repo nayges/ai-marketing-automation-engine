@@ -54,7 +54,7 @@ Brief → A/B drafts (template or optional LLM) → brand checks → submit → 
 | Brief item | Where |
 | --- | --- |
 | Campaign brief | `POST /api/campaigns`; `/campaigns` form. Brief text is untrusted: URLs, markup, braces and control characters are stripped before drafting |
-| Segmentation (non-sensitive) | `services/segments.py`: 7 allow-listed company attributes. Protected or sensitive attributes are refused (token-based check, e.g. `age`, `gender`, `religion`, `health`). Values must come from each attribute's fixed list. Live size preview |
+| Segmentation (non-sensitive) | `services/segments.py`: 7 allow-listed company attributes. Protected or sensitive attributes are refused (token-based check, e.g. `age`, `gender`, `religion`, `health`). Values are checked against each attribute's allowed list or range. Live size preview |
 | Content drafts | `POST /api/assets/generate`: variants A (benefit-led) and B (proof-led) per channel (email, LinkedIn, search ad, social) and segment, within channel limits. Idempotent per slot |
 | Brand rules | `services/brand.py`; `/brand` page to try text, add or toggle rules (regexes validated, nested quantifiers refused) |
 | Approval calendar | `POST /api/schedules`, `GET /api/schedules`, `/calendar`, `GET /api/calendar.ics`, `POST /api/schedules/{id}/mark-published` (human), `/cancel` |
