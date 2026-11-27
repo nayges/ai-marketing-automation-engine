@@ -1,0 +1,66 @@
+# Local stack: PostgreSQL + FastAPI backend + React frontend (nginx), optional n8n.
+#   cp .env.example .env        # then set POSTGRES_PASSWORD
+#   docker compose up --build   # UI: http://localhost:8083  API docs: http://localhost:8130/docs
+#   docker compose exec backend python -m app.seed               # load the synthetic scenario (4 campaigns, 14 drafts, metrics)
+#   docker compose --profile automation up --build               # also starts n8n on :5680
+# All published ports bind to 127.0.0.1 so the unauthenticated demo is not exposed to the network.
+# NOTE: this file was written but not run while building the project (Docker was unavailable); see README "Limitations".
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-marketing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-marketing}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-marketing}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-marketing}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-marketing}
+      API_KEYS: ${API_KEYS:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      GENERATOR: ${GENERATOR:-template}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      ALLOWED_LINK_DOMAINS: ${ALLOWED_LINK_DOMAINS:-northwind-flow.example,www.northwind-flow.example}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8083}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8130:8130"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8083:8080"
+
+  n8n:
+    image: n8nio/n8n:1.123.102
+    profiles: ["automation"]
+    environment:
+      GENERIC_TIMEZONE: UTC
+      MARKETING_API_URL: http://backend:8130
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    ports:
+      - "127.0.0.1:5680:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+volumes:
+  pgdata:
+  n8ndata:
