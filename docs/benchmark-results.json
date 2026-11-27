@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-11-27T01:22:40-0500",
+  "machine": "Linux x86_64, Python 3.13.5",
+  "statistics": {
+    "simulations_per_scenario": 20000,
+    "seed": 20261127,
+    "confidence": 0.95,
+    "wilson_single_rate": [
+      {
+        "n": 200,
+        "p": 0.02,
+        "wilson_coverage": 0.9359,
+        "wald_coverage_for_comparison": 0.9121,
+        "median_wilson_width": 0.042483
+      },
+      {
+        "n": 1000,
+        "p": 0.02,
+        "wilson_coverage": 0.9477,
+        "wald_coverage_for_comparison": 0.9514,
+        "median_wilson_width": 0.017706
+      },
+      {
+        "n": 13000,
+        "p": 0.03,
+        "wilson_coverage": 0.9498,
+        "wald_coverage_for_comparison": 0.9466,
+        "median_wilson_width": 0.005871
+      },
+      {
+        "n": 450,
+        "p": 0.035,
+        "wilson_coverage": 0.947,
+        "wald_coverage_for_comparison": 0.9422,
+        "median_wilson_width": 0.034969
+      },
+      {
+        "n": 220,
+        "p": 0.09,
+        "wilson_coverage": 0.9574,
+        "wald_coverage_for_comparison": 0.9509,
+        "median_wilson_width": 0.076618
+      },
+      {
+        "n": 300,
+        "p": 0.5,
+        "wilson_coverage": 0.9393,
+        "wald_coverage_for_comparison": 0.9393,
+        "median_wilson_width": 0.112352
+      }
+    ],
+    "newcombe_difference": [
+      {
+        "n_a": 32000,
+        "n_b": 13000,
+        "p_a": 0.03,
+        "p_b": 0.039,
+        "newcombe_coverage": 0.9512
+      },
+      {
+        "n_a": 13000,
+        "n_b": 13000,
+        "p_a": 0.025,
+        "p_b": 0.025,
+        "newcombe_coverage": 0.9496
+      },
+      {
+        "n_a": 447,
+        "n_b": 222,
+        "p_a": 0.035,
+        "p_b": 0.09,
+        "newcombe_coverage": 0.952
+      },
+      {
+        "n_a": 150,
+        "n_b": 225,
+        "p_a": 0.04,
+        "p_b": 0.04,
+        "newcombe_coverage": 0.96
+      },
+      {
+        "n_a": 13000,
+        "n_b": 12600,
+        "p_a": 0.012,
+        "p_b": 0.016,
+        "newcombe_coverage": 0.9513
+      }
+    ],
+    "decision_rule": {
+      "null_equal_rates": {
+        "n_a": 13000,
+        "n_b": 13000,
+        "p_a": 0.025,
+        "p_b": 0.025,
+        "min_sample": 1000,
+        "b_better": 0.0244,
+        "a_better": 0.0255,
+        "no_detectable_difference": 0.95,
+        "insufficient_data": 0.0
+      },
+      "null_unequal_split_70_30": {
+        "n_a": 30000,
+        "n_b": 13000,
+        "p_a": 0.03,
+        "p_b": 0.03,
+        "min_sample": 1000,
+        "b_better": 0.026,
+        "a_better": 0.0241,
+        "no_detectable_difference": 0.9499,
+        "insufficient_data": 0.0
+      },
+      "real_lift_0.9pts_unequal": {
+        "n_a": 32000,
+        "n_b": 13000,
+        "p_a": 0.03,
+        "p_b": 0.039,
+        "min_sample": 1000,
+        "b_better": 0.9969,
+        "a_better": 0.0,
+        "no_detectable_difference": 0.0031,
+        "insufficient_data": 0.0
+      },
+      "real_lift_0.4pts": {
+        "n_a": 13000,
+        "n_b": 12600,
+        "p_a": 0.012,
+        "p_b": 0.016,
+        "min_sample": 1000,
+        "b_better": 0.7761,
+        "a_better": 0.0,
+        "no_detectable_difference": 0.2239,
+        "insufficient_data": 0.0
+      },
+      "tiny_lift_0.05pts": {
+        "n_a": 65000,
+        "n_b": 65000,
+        "p_a": 0.0055,
+        "p_b": 0.006,
+        "min_sample": 1000,
+        "b_better": 0.2177,
+        "a_better": 0.0006,
+        "no_detectable_difference": 0.7817,
+        "insufficient_data": 0.0
+      }
+    },
+    "seconds": 1.4
+  },
+  "api_timings": {
+    "base": "local demo API (single process, local PostgreSQL 17)",
+    "demo_load_without_metrics_s": 0.23,
+    "import_285_row_csv_ms": 130.9,
+    "reimport_same_file_ms": 6.0,
+    "generate_ab_pair_template_ms_median": 11.4,
+    "brand_check_ms": {
+      "n": 50,
+      "median": 3.8,
+      "p95_nearest_rank": 4.6
+    },
+    "dashboard_ms": {
+      "n": 30,
+      "median": 17.4,
+      "p95_nearest_rank": 27.3
+    },
+    "experiments_list_ms": {
+      "n": 30,
+      "median": 13.7,
+      "p95_nearest_rank": 16.4
+    }
+  }
+}
