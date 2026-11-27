@@ -1,0 +1,216 @@
+{
+  "name": "MKT 2/3 - Approval digest",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Approval digest\nWeekdays 09:00 (or via webhook) lists drafts waiting for review, oldest first. Read-only.\n\nNeeds: `MARKETING_API_URL`, Header Auth `X-API-Key` (viewer).",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "3efb5456-779e-52e7-910e-80cfacd6e5b5"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "name": "Weekdays 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "e60fea53-6a87-59cf-9b4c-1afade80d315"
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "mkt-approval-digest",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Digest webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "43c677f0-9448-545c-81d8-b06b4895b9ad",
+      "webhookId": "mkt-approval-digest"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.MARKETING_API_URL }}/api/assets?status=in_review",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Get drafts in review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "id": "6604b87d-af16-5ca0-9074-45e021c6d4ed",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
+          "name": "Marketing API key (X-API-Key)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) { return [{ json: { error: 'unexpected API response', status: $input.first().json.statusCode } }]; }\nconst now = Date.now();\nconst waiting = rows.map(a => ({ id: a.id, campaign: a.campaign_name, channel: a.channel, variant: a.variant, version: a.version,\n  hours_waiting: a.submitted_at ? Math.round((now - Date.parse(a.submitted_at)) / 36e5) : null }));\nwaiting.sort((x, y) => (y.hours_waiting || 0) - (x.hours_waiting || 0));\nreturn [{ json: { generated_at: new Date().toISOString(), awaiting_review: waiting.length, oldest_hours: waiting.length ? waiting[0].hours_waiting : null, items: waiting,\n  note: 'Digest for approvers. Decisions are made in the app by a person other than the author.' } }];"
+      },
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "id": "125ecef5-4357-5b11-9056-d10f192d9350"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Digest webhook').isExecuted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Called via webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ],
+      "id": "198123ab-93dc-5fd1-98e5-71deefe0e5fe"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond with digest",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "385a2a51-744c-55a4-ae48-29ace3cc23c2"
+    }
+  ],
+  "connections": {
+    "Weekdays 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get drafts in review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Digest webhook": {
+      "main": [
+        [
+          {
+            "node": "Get drafts in review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get drafts in review": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Called via webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Called via webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond with digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "ai-marketing-automation-engine"
+  }
+}

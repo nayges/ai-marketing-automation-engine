@@ -1,0 +1,216 @@
+{
+  "name": "MKT 3/3 - Publication reminder (never publishes)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Publication reminder\nDaily 08:00 (or via webhook) lists calendar slots in the next 72 hours: `ready` ones to post by hand, `awaiting_approval` / `at_risk` ones that still need a decision. It never publishes or marks anything.\n\nNeeds: `MARKETING_API_URL`, Header Auth `X-API-Key` (viewer).",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "275164b2-1a2b-53c0-bfd3-2fed1048c598"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "name": "Daily 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "d058f243-91ea-58be-8083-d6ed3bd1929d"
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "mkt-publication-reminder",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Reminder webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7f7b836a-aaba-51dd-a072-7ef0295703dd",
+      "webhookId": "mkt-publication-reminder"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.MARKETING_API_URL }}/api/schedules",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Get calendar slots",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "id": "dfa88309-db81-5bd8-a99b-65e8a54cfdad",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
+          "name": "Marketing API key (X-API-Key)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) { return [{ json: { error: 'unexpected API response', status: $input.first().json.statusCode } }]; }\nconst now = Date.now(), horizon = now + 3 * 864e5;\nconst open = rows.filter(s => ['ready', 'awaiting_approval', 'at_risk'].includes(s.state) && Date.parse(s.publish_at) <= horizon);\nconst byState = {}; for (const s of open) byState[s.state] = (byState[s.state] || 0) + 1;\nreturn [{ json: { generated_at: new Date().toISOString(), next_72h: open.length, by_state: byState,\n  slots: open.map(s => ({ id: s.id, publish_at: s.publish_at, state: s.state, campaign: s.campaign_name, channel: s.channel, variant: s.variant })),\n  note: 'Reminder only. A person posts approved content by hand and marks the slot in the app; this workflow never publishes.' } }];"
+      },
+      "name": "Summarise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "id": "9d1d91d1-939b-5c49-96fc-c8f42e7f6523"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Reminder webhook').isExecuted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Called via webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ],
+      "id": "c8aa5213-f1e5-5c15-9478-52e201e96949"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond with reminder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "339afe8b-8e66-5c10-8fce-f6c77d20e3de"
+    }
+  ],
+  "connections": {
+    "Daily 08:00": {
+      "main": [
+        [
+          {
+            "node": "Get calendar slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder webhook": {
+      "main": [
+        [
+          {
+            "node": "Get calendar slots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get calendar slots": {
+      "main": [
+        [
+          {
+            "node": "Summarise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise": {
+      "main": [
+        [
+          {
+            "node": "Called via webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Called via webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond with reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "ai-marketing-automation-engine"
+  }
+}

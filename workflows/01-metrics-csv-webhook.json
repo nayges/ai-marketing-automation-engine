@@ -1,0 +1,122 @@
+{
+  "name": "MKT 1/3 - Metrics CSV webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Metrics CSV webhook\nPOST a daily export (generic or ad-platform layout) as the raw `text/csv` body. The API validates every row, keeps empty cells as missing (never zero), and ignores a file it has already imported (sha256). Rejected rows come back with reasons.\n\nNeeds: `MARKETING_API_URL`, Header Auth `X-Webhook-Secret`. n8n never edits content, approves or publishes.",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "875473a3-ce5f-57d8-add1-853b70f0beef"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mkt-metrics",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "name": "Metrics CSV webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "da08c09a-4bcd-5824-9e6c-e99e6e04245b",
+      "webhookId": "mkt-metrics"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.MARKETING_API_URL }}/api/webhooks/metrics",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Forward CSV to marketing API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "842265c0-6001-5364-a286-ecb9b97c5667",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_WEBHOOK_SECRET_CREDENTIAL_ID",
+          "name": "Marketing webhook secret (X-Webhook-Secret)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $json.statusCode, created: $json.body.created, rows_total: $json.body.import && $json.body.import.rows_total, inserted: $json.body.import && $json.body.import.rows_inserted, rejected: $json.body.import && $json.body.import.rows_rejected, missing: $json.body.import && $json.body.import.rows_with_missing_values, detail: $json.body.detail }) }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "name": "Respond with import summary",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "id": "bf444eef-6840-5dc1-b3b5-b70bc222c33b"
+    }
+  ],
+  "connections": {
+    "Metrics CSV webhook": {
+      "main": [
+        [
+          {
+            "node": "Forward CSV to marketing API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Forward CSV to marketing API": {
+      "main": [
+        [
+          {
+            "node": "Respond with import summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "ai-marketing-automation-engine"
+  }
+}
