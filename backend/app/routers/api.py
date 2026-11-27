@@ -52,7 +52,7 @@ def asset_out(a: Asset, s: Settings) -> dict:
             "version": a.version, "content_hash": a.content_hash, "created_by": a.created_by, "editors": a.editors,
             "created_at": a.created_at, "updated_at": a.updated_at, "submitted_at": a.submitted_at, "approved_at": a.approved_at,
             "publishable": wf.is_publishable(a),
-            "approvals": [ApprovalOut.model_validate(x).model_dump() for x in a.approvals],
+            "approvals": [ApprovalOut.model_validate(x).model_dump(mode="json") for x in a.approvals],
             "schedules": [schedule_out(x, s) for x in a.schedules]}
 
 
@@ -89,7 +89,7 @@ def meta(s: Settings = Depends(get_settings)):
 def create_campaign(body: CampaignIn, actor: Actor = Depends(MARKETER), s: Settings = Depends(get_settings), db: Session = Depends(get_session)):
     who = resolve_actor_name(actor, body.actor)
     try:
-        c = wf.create_campaign(db, body.model_dump(), who, s)
+        c = wf.create_campaign(db, body.model_dump(mode="json"), who, s)
     except wf.WorkflowError as e:
         fail(e)
     db.commit()
@@ -100,7 +100,7 @@ def create_campaign(body: CampaignIn, actor: Actor = Depends(MARKETER), s: Setti
 def list_campaigns(_: Actor = Depends(READ), s: Settings = Depends(get_settings), db: Session = Depends(get_session)):
     out = []
     for c in db.scalars(select(Campaign).order_by(Campaign.start_date, Campaign.id)):
-        d = CampaignOut.model_validate(c).model_dump()
+        d = CampaignOut.model_validate(c).model_dump(mode="json")
         d["assets"] = len(c.assets)
         d["assets_by_status"] = {}
         for a in c.assets:
@@ -113,7 +113,7 @@ def list_campaigns(_: Actor = Depends(READ), s: Settings = Depends(get_settings)
 @router.get("/campaigns/{campaign_id}", tags=["campaigns"])
 def get_campaign(campaign_id: int, _: Actor = Depends(READ), s: Settings = Depends(get_settings), db: Session = Depends(get_session)):
     c = get_or_404(db, Campaign, campaign_id, "Campaign")
-    return {**CampaignOut.model_validate(c).model_dump(), "assets": [asset_out(a, s) for a in c.assets],
+    return {**CampaignOut.model_validate(c).model_dump(mode="json"), "assets": [asset_out(a, s) for a in c.assets],
             "experiments": [{"id": e.id, "name": e.name, "metric": e.metric, "status": e.status} for e in c.experiments],
             "performance": dash.campaign_performance(db, c, s)}
 
@@ -139,7 +139,7 @@ def segment_attributes(_: Actor = Depends(READ)):
 @router.post("/segments/preview", tags=["segments"])
 def preview_segment(body: SegmentPreviewIn, _: Actor = Depends(READ), db: Session = Depends(get_session)):
     try:
-        rules = seg.validate_rules([r.model_dump() for r in body.rules])
+        rules = seg.validate_rules([r.model_dump(mode="json") for r in body.rules])
     except seg.SegmentError as e:
         raise HTTPException(422, str(e)) from e
     n, total = seg.count_matching(db, rules)
@@ -150,7 +150,7 @@ def preview_segment(body: SegmentPreviewIn, _: Actor = Depends(READ), db: Sessio
 def create_segment(body: SegmentIn, actor: Actor = Depends(MARKETER), db: Session = Depends(get_session)):
     who = resolve_actor_name(actor, body.actor)
     try:
-        rules = seg.validate_rules([r.model_dump() for r in body.rules])
+        rules = seg.validate_rules([r.model_dump(mode="json") for r in body.rules])
     except seg.SegmentError as e:
         raise HTTPException(422, str(e)) from e
     if db.scalars(select(Segment).where(Segment.name == body.name.strip())).first():
@@ -235,7 +235,7 @@ def approve_asset(asset_id: int, body: DecisionIn, actor: Actor = Depends(APPROV
     except wf.WorkflowError as e:
         fail(e)
     db.commit()
-    return {"created": created, "approval": ApprovalOut.model_validate(ap).model_dump(), "asset": asset_out(a, s)}
+    return {"created": created, "approval": ApprovalOut.model_validate(ap).model_dump(mode="json"), "asset": asset_out(a, s)}
 
 
 @router.post("/assets/{asset_id}/reject", tags=["approvals"], summary="Request changes or reject (comment required)")
@@ -247,13 +247,13 @@ def reject_asset(asset_id: int, body: RejectIn, actor: Actor = Depends(APPROVER)
     except wf.WorkflowError as e:
         fail(e)
     db.commit()
-    return {"created": created, "approval": ApprovalOut.model_validate(ap).model_dump(), "asset": asset_out(a, s)}
+    return {"created": created, "approval": ApprovalOut.model_validate(ap).model_dump(mode="json"), "asset": asset_out(a, s)}
 
 
 @router.get("/approvals", tags=["approvals"], summary="Review queue and decision history")
 def approvals(_: Actor = Depends(READ), s: Settings = Depends(get_settings), db: Session = Depends(get_session)):
     queue = [asset_out(a, s) for a in db.scalars(select(Asset).where(Asset.status == "in_review").order_by(Asset.submitted_at))]
-    history = [{**ApprovalOut.model_validate(x).model_dump(), "headline": x.asset.headline, "channel": x.asset.channel,
+    history = [{**ApprovalOut.model_validate(x).model_dump(mode="json"), "headline": x.asset.headline, "channel": x.asset.channel,
                 "campaign_name": x.asset.campaign.name} for x in db.scalars(select(Approval).order_by(Approval.id.desc()).limit(200))]
     return {"queue": queue, "history": history}
 
@@ -302,7 +302,7 @@ def patch_rule(rule_id: int, body: BrandRulePatch, actor: Actor = Depends(ADMIN)
 
 @router.post("/brand-check", tags=["brand"], summary="Check any text against the active brand rules (no side effects)")
 def brand_check(body: BrandCheckIn, _: Actor = Depends(READ), s: Settings = Depends(get_settings), db: Session = Depends(get_session)):
-    findings = brand.check(body.model_dump(), wf.load_rules(db), s.link_domains)
+    findings = brand.check(body.model_dump(mode="json"), wf.load_rules(db), s.link_domains)
     return {"findings": findings, "blocking": sum(1 for f in findings if f["severity"] == "blocking")}
 
 

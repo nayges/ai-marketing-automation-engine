@@ -156,3 +156,11 @@ def test_audit_trail_records_steps(client):
     a = approved_asset(client)
     actions = [e["action"] for e in client.get(f"/api/assets/{a['id']}").json()["audit"]]
     assert actions == ["asset.generated", "asset.submitted", "asset.approved"]
+
+
+def test_money_is_serialised_as_exact_decimal_strings(client):
+    c = make_campaign(client, budget="4500.50")
+    assert c["budget"] == "4500.50"
+    detail = client.get(f"/api/campaigns/{c['id']}").json()
+    assert detail["budget"] == "4500.50"
+    assert all(isinstance(x["budget"], str) for x in client.get("/api/campaigns").json())
