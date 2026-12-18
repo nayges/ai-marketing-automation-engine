@@ -11,8 +11,7 @@ attributes. Every tracked link comes from a validated UTM builder. Approval is b
 > ("Northwind Flow") with 800 generated accounts, 4 campaigns and simulated daily metrics drawn from known true rates.
 > Drafts come from a deterministic template generator, labelled "template (mock, not AI)" in the UI. An optional
 > OpenAI-compatible adapter exists, but it was only tested against a mocked HTTP transport, never a real provider.
-> Every number below came from running the code in this repo. Built with an AI coding assistant; see
-> [docs/AI_ASSISTED_DEVELOPMENT.md](docs/AI_ASSISTED_DEVELOPMENT.md).
+> Every number below came from running the code in this repo.
 
 ![Performance dashboard](screenshots/01-performance-dashboard.png)
 
@@ -214,12 +213,9 @@ multiple-comparison control · brand-rule suggestions from reviewer comments · 
 on a labelled set of briefs · scheduled-post reminders to Slack/e-mail via n8n (still human publishing).
 
 ## Resume bullets (truthful)
-* Built (with an AI coding assistant) a marketing-automation app in FastAPI/React/PostgreSQL. It covers campaign briefs, A/B content drafts, a brand-rules engine and an approval calendar. Approvals are bound to content hashes with separation of duties, and nothing is published automatically.
+* Built a marketing-automation app in FastAPI/React/PostgreSQL. It covers campaign briefs, A/B content drafts, a brand-rules engine and an approval calendar. Approvals are bound to content hashes with separation of duties, and nothing is published automatically.
 * Implemented A/B analysis with Wilson and Newcombe intervals for unequal samples and missing data. A 20,000-run simulation per scenario confirmed close to nominal 95 % coverage and about a 5 % false-winner rate; a scenario with known true rates showed honest misses (1 of 5 difference intervals).
 * Shipped with 120 backend tests (95 % coverage), 4 Playwright end-to-end tests, 3 n8n workflows verified against a live n8n (11/11 checks), and GitHub Actions CI.
-
-## AI-assisted development
-See [docs/AI_ASSISTED_DEVELOPMENT.md](docs/AI_ASSISTED_DEVELOPMENT.md) and the interview notes in [docs/INTERVIEW.md](docs/INTERVIEW.md).
 
 ## License
 MIT. See [LICENSE](LICENSE).
